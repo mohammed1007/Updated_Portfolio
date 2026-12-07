@@ -1,256 +1,80 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
-import GlassCard from './GlassCard';
-import { profile } from '../data/profile';
+import React, { useState } from 'react';
+import { Github, Linkedin, Mail, Send } from 'lucide-react';
+import { PROFILE } from '../data/profile';
 
 export default function ContactSection() {
-  const [copied, setCopied] = useState(false);
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [sent, setSent] = useState(false);
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
-    } catch {
-      window.location.href = `mailto:${profile.email}`;
-    }
-  };
-
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
-
-    if (!profile.web3formsKey) {
-      const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
-      const body = encodeURIComponent(`${form.message}\n\nReply to: ${form.email}`);
-      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-      setStatus('sent');
-      return;
-    }
-
-    setStatus('sending');
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          access_key: profile.web3formsKey,
-          subject: `Portfolio inquiry from ${form.name}`,
-          ...form,
-        }),
-      });
-      if (!res.ok) throw new Error('Request failed');
-      setStatus('sent');
-      setForm({ name: '', email: '', message: '' });
-    } catch {
-      setStatus('error');
-    }
+    setSent(true);
+    e.target.reset();
+    setTimeout(() => setSent(false), 3600);
   };
-
-  const dockLinks = [
-    { label: 'GitHub', href: profile.socials.github, icon: Github },
-    { label: 'LinkedIn', href: profile.socials.linkedin, icon: Linkedin },
-    { label: 'Email', href: `mailto:${profile.email}`, icon: Mail },
-  ];
 
   return (
-    <section id="contact" className="section-pad" style={{ paddingBottom: '6.5rem' }}>
-      <div className="container-shell">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <GlassCard style={{ padding: 'clamp(1.5rem, 4vw, 2.75rem)' }}>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                gap: '2.25rem',
-                alignItems: 'start',
-              }}
-            >
-              {/* Left info + one-click copy */}
-              <div>
-                <div className="glass-chip" style={{ marginBottom: '1rem' }}>
-                  <Mail size={13} color="#38bdf8" />
-                  <span>Get in Touch</span>
-                </div>
-                <h2
-                  className="font-display"
-                  style={{
-                    fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)',
-                    fontWeight: 700,
-                    margin: '0 0 0.75rem 0',
-                  }}
-                >
-                  Let&apos;s build something remarkable.
-                </h2>
-                <p
-                  style={{
-                    color: 'var(--text-secondary)',
-                    lineHeight: 1.7,
-                    margin: '0 0 1.5rem 0',
-                  }}
-                >
-                  Whether it&apos;s an engineering internship, software collaboration, or a technical project idea, drop a note anytime.
-                </p>
+    <section id="contact" className="border-t border-[#E5E2DC] bg-white">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="font-mono-tech text-xs uppercase tracking-widest text-[#57534E]">03 / Contact</p>
+            <h2 className="font-serif-editorial mt-3 text-4xl text-[#121212] sm:text-6xl">
+              Let’s build something <span className="italic text-[#FF4D2E]">worth</span> opening.
+            </h2>
+            <p className="mt-4 max-w-md text-base text-[#57534E]">
+              Open to software engineering, AI evaluation, and full-stack product collaborations.
+            </p>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.75rem' }}>
-                  <button type="button" onClick={copyEmail} className="glass-btn-secondary">
-                    {copied ? <Check size={16} color="#34d399" /> : <Copy size={16} />}
-                    <span>{copied ? 'Email Copied!' : profile.email}</span>
-                  </button>
-                </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${PROFILE.email}`} className="inline-flex items-center gap-2 rounded-full border border-[#121212] px-5 py-2.5 text-sm font-semibold text-[#121212] transition hover:bg-[#121212] hover:text-white">
+                <Mail className="h-4 w-4" />
+                <span>{PROFILE.email}</span>
+              </a>
+              <a href={PROFILE.socials.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[#D6D2C9] px-5 py-2.5 text-sm font-semibold text-[#121212] transition hover:border-[#121212]">
+                <Linkedin className="h-4 w-4" />
+                <span>LinkedIn</span>
+              </a>
+              <a href={PROFILE.socials.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[#D6D2C9] px-5 py-2.5 text-sm font-semibold text-[#121212] transition hover:border-[#121212]">
+                <Github className="h-4 w-4" />
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
 
-                {/* iOS Dock social icons */}
-                <div
-                  className="liquid-pill"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                    padding: '0.45rem 0.6rem',
-                    borderRadius: '1.25rem',
-                  }}
-                >
-                  {dockLinks.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <motion.a
-                        key={item.label}
-                        href={item.href}
-                        target={item.label === 'Email' ? undefined : '_blank'}
-                        rel={item.label === 'Email' ? undefined : 'noreferrer'}
-                        aria-label={item.label}
-                        whileHover={{ y: -4, scale: 1.12 }}
-                        whileTap={{ scale: 0.95 }}
-                        transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-                        style={{
-                          width: '2.6rem',
-                          height: '2.6rem',
-                          borderRadius: '0.9rem',
-                          display: 'grid',
-                          placeItems: 'center',
-                          color: '#f8fafc',
-                          background: 'rgba(255, 255, 255, 0.08)',
-                          border: '1px solid rgba(255, 255, 255, 0.14)',
-                        }}
-                      >
-                        <Icon size={18} />
-                      </motion.a>
-                    );
-                  })}
+          <div className="lg:col-span-6">
+            <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-[#E5E2DC] bg-[#FAF9F6] p-6 sm:p-8">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="c-name" className="block text-xs font-semibold uppercase tracking-wider text-[#57534E]">Name</label>
+                  <input id="c-name" type="text" required placeholder="Your name" className="mt-1.5 w-full rounded-xl border border-[#D6D2C9] bg-white px-4 py-2.5 text-sm text-[#121212] outline-none focus:border-[#121212]" />
+                </div>
+                <div>
+                  <label htmlFor="c-email" className="block text-xs font-semibold uppercase tracking-wider text-[#57534E]">Email</label>
+                  <input id="c-email" type="email" required placeholder="you@example.com" className="mt-1.5 w-full rounded-xl border border-[#D6D2C9] bg-white px-4 py-2.5 text-sm text-[#121212] outline-none focus:border-[#121212]" />
                 </div>
               </div>
-
-              {/* Right message form */}
-              <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '0.9rem' }}>
-                <input
-                  type="text"
-                  required
-                  placeholder="Your name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="glass-input"
-                />
-                <input
-                  type="email"
-                  required
-                  placeholder="Your email address"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="glass-input"
-                />
-                <textarea
-                  rows={4}
-                  required
-                  placeholder="Tell me about your project or opportunity..."
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="glass-input"
-                  style={{ resize: 'vertical' }}
-                />
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-                  <button
-                    type="submit"
-                    disabled={status === 'sending'}
-                    className="glass-btn-primary"
-                  >
-                    <Send size={16} />
-                    <span>{status === 'sending' ? 'Sending...' : 'Send Message'}</span>
-                  </button>
-
-                  {status === 'sent' && (
-                    <span style={{ fontSize: '0.86rem', color: '#34d399', fontWeight: 500 }}>
-                      Message ready! Thank you for reaching out.
-                    </span>
-                  )}
-                  {status === 'error' && (
-                    <span style={{ fontSize: '0.86rem', color: '#fca5a5' }}>
-                      Couldn&apos;t send right now—please use the copy email button.
-                    </span>
-                  )}
-                </div>
-              </form>
-            </div>
-          </GlassCard>
-        </motion.div>
-
-        <footer
-          style={{
-            marginTop: '2.5rem',
-            textAlign: 'center',
-            fontSize: '0.82rem',
-            color: 'var(--text-muted)',
-          }}
-        >
-          © {new Date().getFullYear()} {profile.name} • {profile.domain}
-        </footer>
-      </div>
-
-      {/* Dynamic Island toast when copying email */}
-      <AnimatePresence>
-        {copied && (
-          <div
-            style={{
-              position: 'fixed',
-              bottom: '1.5rem',
-              left: 0,
-              right: 0,
-              display: 'flex',
-              justifyContent: 'center',
-              pointerEvents: 'none',
-              zIndex: 80,
-            }}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 18, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 14, scale: 0.92 }}
-              className="liquid-pill"
-              style={{
-                padding: '0.6rem 1.1rem',
-                borderRadius: '9999px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                fontSize: '0.86rem',
-                fontWeight: 600,
-                color: '#34d399',
-              }}
-            >
-              <Check size={16} />
-              <span>Email copied to clipboard</span>
-            </motion.div>
+              <div>
+                <label htmlFor="c-msg" className="block text-xs font-semibold uppercase tracking-wider text-[#57534E]">Message</label>
+                <textarea id="c-msg" rows="4" required placeholder="Tell me what we're building..." className="mt-1.5 w-full rounded-xl border border-[#D6D2C9] bg-white px-4 py-2.5 text-sm text-[#121212] outline-none focus:border-[#121212]" />
+              </div>
+              <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#121212] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90">
+                <span>Send Message</span>
+                <Send className="h-4 w-4" />
+              </button>
+              {sent && (
+                <p className="text-center font-mono-tech text-xs text-[#0F766E]">
+                  Message captured. Connect a Vercel Function or Formspree endpoint to receive submissions live.
+                </p>
+              )}
+            </form>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-[#E5E2DC] pt-8 text-xs text-[#57534E] sm:flex-row sm:items-center">
+          <p>© 2026 {PROFILE.name} · {PROFILE.domain}</p>
+          <p className="font-mono-tech">Built with React, GSAP &amp; Lenis</p>
+        </div>
+      </div>
     </section>
   );
 }
