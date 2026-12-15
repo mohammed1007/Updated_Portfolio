@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import Lenis from 'lenis';
+import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProjectShowcase from './components/ProjectShowcase';
@@ -9,30 +8,15 @@ import CvModal from './components/CvModal';
 
 export default function App() {
   const [cvOpen, setCvOpen] = useState(false);
-
-  useEffect(() => {
-    const lenis = new Lenis({ smoothWheel: true });
-    let rafId;
-    function raf(time) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
-  }, []);
-
   return (
-    <div className="paper-grid min-h-screen">
+    <div className="site-shell" id="top">
       <Navbar onOpenCv={() => setCvOpen(true)} />
-      <main id="top">
+      <main>
         <Hero />
         <ProjectShowcase />
         <JourneySection />
-        <ContactSection />
       </main>
+      <ContactSection />
       <CvModal open={cvOpen} onClose={() => setCvOpen(false)} />
     </div>
   );
