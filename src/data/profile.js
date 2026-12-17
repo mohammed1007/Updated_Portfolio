@@ -1,11 +1,11 @@
 export const PROFILE = {
-  name: 'Mohammed Shaaban Mahmoud',
-  shortName: 'Mohammed Shaaban',
-  initials: 'MS',
+  name: 'Mohammed Kashef',
+  shortName: 'Mohammed Kashef',
+  initials: 'MK',
   location: 'Cairo, Egypt',
   domain: 'mohammedshaaban.online',
   email: 'shaabanm457@gmail.com',
-  cvPdfUrl: '', // Drop your PDF into /public and set e.g. '/Mohammed_Shaaban_CV.pdf'
+  phone: '+20 11 2008 0093',
   socials: {
     github: 'https://github.com/mohammed1007',
     linkedin: 'https://linkedin.com/in/mohammedshaaban',

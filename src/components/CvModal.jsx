@@ -1,25 +1,29 @@
-import React from 'react';
-import { PROFILE } from '../data/profile';
+import React,{useState} from 'react';
+import {Download,RotateCw} from 'lucide-react';
+import {PROFILE as p} from '../data/profile';
 import Panel from './Panel';
+import {downloadResume} from './resume';
 
-export default function CvModal({ open, onClose }) {
-  if (!open) return null;
-  return (
-    <Panel title={PROFILE.name} label="Curriculum vitae" onClose={onClose} small>
-      <div className="resume">
-        <a href={'mailto:'+PROFILE.email}>{PROFILE.email}</a> · {PROFILE.location}
-        <h3>Experience</h3>
-        {PROFILE.timeline.map(job => <article key={job.role}>
-          <strong>{job.role}</strong>
-          <p>{job.org} · {job.period}</p>
-          <p>{job.description}</p>
-        </article>)}
-        <h3>Education</h3>
-        <strong>{PROFILE.education.university}</strong>
-        <p>{PROFILE.education.degree}</p>
-        <p>{PROFILE.education.coursework.join(' · ')}</p>
-        {PROFILE.cvPdfUrl && <a href={PROFILE.cvPdfUrl} download className="pill primary mt-5">Download PDF</a>}
+export default function CvModal({onClose}){
+  const [flipped,set]=useState(false);
+  return <Panel title={p.name} label="Curriculum vitae" small onClose={onClose}>
+    <button className={'id-card'+(flipped?' flip':'')} onClick={()=>set(!flipped)} aria-label="Flip identity card" aria-pressed={flipped}>
+      <span className="metal front"><b>MK</b><span>{p.name}<small>Computer &amp; AI Engineering</small></span><RotateCw size={18}/></span>
+      <span className="metal back"><b>KASHEF</b><span>{p.location}<small>{p.email}</small></span><RotateCw size={18}/></span>
+    </button>
+    <button className="download" onClick={downloadResume}><Download size={18}/>Download PDF</button>
+    <div className="paper">
+      <h3>Education</h3>
+      <b>{p.education.university}</b><p>{p.education.degree} · In progress</p>
+      <h3>Experience</h3>
+      {p.timeline.map(job=><article key={job.role}>
+        <b>{job.role}</b><small>{job.org} · {job.period}</small><p>{job.description}</p>
+      </article>)}
+      <h3>Coursework</h3><p>{p.education.coursework.join(' · ')}</p>
+      <div className="cv-contact">
+        <a href={'mailto:'+p.email}>{p.email}</a>
+        <a href={'tel:'+p.phone.replaceAll(' ','')}>{p.phone}</a>
       </div>
-    </Panel>
-  );
+    </div>
+  </Panel>
 }
