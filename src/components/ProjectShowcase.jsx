@@ -121,6 +121,7 @@ export default function ProjectShowcase(){
   const [panel,setPanel]=useState(null);
   const [archive,setArchive]=useState(archiveFromURL);
   const close=()=>setPanel(null);
+  const previousArchive=useRef(archive);
   useStage(ref,archive);
   useEffect(()=>{
     const sync=()=>setArchive(archiveFromURL());
@@ -128,7 +129,12 @@ export default function ProjectShowcase(){
     return ()=>window.removeEventListener('hashchange',sync);
   },[]);
   useLayoutEffect(()=>{
-    if(archive)document.getElementById(archive.id)?.scrollIntoView({behavior:'instant'});
+    // Removing an archive exhibit moves all following anchors up by its height.
+    const target=archive?.id || location.hash.slice(1);
+    if(archive || (previousArchive.current && ['brief','journey','contact'].includes(target))){
+      document.getElementById(target)?.scrollIntoView({behavior:'instant'});
+    }
+    previousArchive.current=archive;
   },[archive]);
   return <>
     <div ref={ref} id="top" className="track">
