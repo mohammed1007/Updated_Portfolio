@@ -1,4 +1,3 @@
-.cpp-lb .visual{transform:translateY(-47%) scale(calc(1 + .56 * var(--in) + var(--out)*.4));transform-origin:23% 50%}
 .routing{position:relative;width:min(100%,106svh);aspect-ratio:1}
 .routing img,.routing svg{position:absolute;inset:0;width:100%;pointer-events:none}
 .routing img{mask-image:linear-gradient(90deg,transparent,#000 9% 96%,transparent),linear-gradient(transparent,#000 13% 89%,transparent);mask-composite:intersect;transition:filter .65s}
@@ -9,28 +8,7 @@
 .routing button[aria-pressed=false] i{background:#ff7758;box-shadow:0 0 12px #f54}
 .routing output:not(.sr-only){position:absolute;bottom:11%;right:9%;font-size:.86rem;color:#eee}
 .blackout img{filter:brightness(.46)}
-.gymlog{--glow:#422015}
-.gymlog .visual{perspective:1150px}
-.phone{position:relative;display:flex;flex-direction:column;justify-content:space-evenly;height:min(73svh,47vw,760px);aspect-ratio:.52;padding:4% 2.6% 2%;border:4px solid #332e2a;border-radius:3.6em;background:linear-gradient(122deg,#292829,#0a0909 54%);box-shadow:inset 0 0 0 5px #050505,0 0 0 1px #898989,3px 0 0 2px #b49e92,9px 5px 2px #60534c,35px 30px 100px #000b;transform:rotateY(calc(-14deg + var(--shift)*80deg)) rotateZ(-5deg);transition:rotate .5s;font-size:min(2.05svh,1.42vw,21px)}
-.phone:is(:focus-within,:hover){rotate:4deg}
-.phone:before{content:"";position:absolute;top:3%;left:35%;height:3.6%;width:30%;background:black;border-radius:50px}
-.phone>b{color:#ff6844;font-size:1.36em;letter-spacing:-.055em}
-.dial{display:grid;place-items:center;width:91%;margin-inline:auto;aspect-ratio:1;border-radius:100%;background:conic-gradient(#ff6338 var(--fill),#ffffff16 0);box-shadow:0 0 34px #ff692320}
-.dial>div{display:grid;place-content:center;text-align:center;border-radius:100%;background:#171413;width:89%;height:89%}
-.dial strong{font-size:3.6em;letter-spacing:-.05em;line-height:1.15}
-.phone h3{font-size:1.2em}
-.adjust,.checks button,.map>div:last-child{display:flex;justify-content:space-between;align-items:center}
-.adjust{font-size:1.2em;font-weight:550}
-.adjust button{border-radius:50%;background:#ffffff16;padding:.6em}
-.adjust button:hover{background:#ff6338}
-.adjust button svg{width:1em;height:1em}
-.life-transformer{--glow:#00352c}
-.budget{display:flex;flex-direction:column;align-items:center;width:min(34vw,55svh);text-align:center;gap:1em}
-.discs{position:relative;width:85%;aspect-ratio:1.1;transform:rotate(calc(10deg * var(--shift)))}
-.discs i{position:absolute;left:0;width:100%;height:34%;border-radius:50%;border:1px solid #a0ffdf;background:radial-gradient(ellipse at 50% 10%,#002d23a6,#38daaea8 74%,#fff);box-shadow:inset 0 -8px 10px #032e2e8c,inset 0 2px 7px #fff,0 9px #0a765d,0 10px 2px #42d7aa;transition:opacity .4s}
-.budget output{font-size:2.45em;letter-spacing:-.05em}
-.budget small{font-size:.58em;color:#c2d9ce}
-.budget input{accent-color:#86e8bc;width:100%;cursor:ew-resize}
+
 .tiny-compiler{--glow:#261d3f}
 .compiler{display:grid;place-items:center;gap:3svh;width:85%}
 .compiler svg{width:100%;height:49svh;overflow:visible}
@@ -41,7 +19,7 @@
 .compiler input{max-width:100%;width:16em;background:#ffffff0e;border:1px solid #ffffff38;border-radius:14px;text-align:center;padding:.8em;font:1.4em monospace}
 .java-rules{--glow:#433421}
 .checks{width:min(43vw,580px);display:grid;gap:1em;perspective:900px}
-.checks button{padding:1.3em 1em;border-radius:14px;font-size:1.4em;letter-spacing:-.04em;background:linear-gradient(130deg,#f1d8a634,#65472a24);box-shadow:0 10px 12px #0004,inset 0 1px 1px #ffffff82,inset 1px -2px 1px #ffffff21;transform:rotateY(calc(-14deg + 18deg * var(--shift)));transition:transform .3s}
+.checks button{padding:1.3em 1em;border-radius:14px;font-size:1.4em;letter-spacing:-.04em;background:linear-gradient(130deg,#f1d8a634,#65472a24);box-shadow:0 10px 12px #0004,inset 0 1px 1px #ffffff82,inset 1px -2px 1px #ffffff21;transform:rotateY(calc(-14deg + 18deg * var(--travel,0)));transition:scale .3s}
 .checks button:hover{transform:rotateY(-5deg)}
 .checks small{font: .65em monospace;color:#dec6aa}
 .checks span{color:#ef8d78}
@@ -49,37 +27,9 @@
 .checks output{text-align:center;margin-top:1em}
 .astar{--glow:#17372f}
 .map{width:min(41vw,62svh);perspective:1100px}
-.city{aspect-ratio:1;display:grid;grid-template-columns:repeat(9,1fr);gap:1%;transform:rotateX(29deg) rotateZ(calc(-12deg + 45deg * var(--shift)));margin-bottom:7%}
+.city{aspect-ratio:1;display:grid;grid-template-columns:repeat(9,1fr);gap:1%;transform:rotateX(29deg) rotateZ(calc(-12deg + 45deg * var(--travel,0)));margin-bottom:7%}
 .city button{aspect-ratio:1;background:#a9b8b234;border-radius:10%;justify-content:center;box-shadow:0 3px #0b1c17;font-weight:650;transition:background .23s,transform .23s}
 .city button.path{background:#8dffd6;color:#121a19;box-shadow:0 0 15px #3cfeab55}
 .city button.wall{background:linear-gradient(120deg,#fff,#aaa);box-shadow:0 3px #898c8b,0 8px #737977,0 14px #585e5c;transform:translateY(-14px)}
 .city button:not(:disabled):hover{outline:2px solid white}
-@media(max-width:620px),(max-aspect-ratio:9/10){
- .cpp-lb .visual{transform:translateY(-50%) scale(calc(1 + var(--in)*.3))}
- .routing{width:min(100%,64svh)}
- .routing output:not(.sr-only){bottom:14%;font-size:.8rem}
- .phone{height:min(46svh,90vw);font-size:min(1.35svh,2.7vw);padding:4svh 2svh 2svh}
- .budget{width:min(65vw,39svh);gap:1.2svh}
- .budget output{font-size:1.9rem}
- .compiler svg{height:31svh}
- .compiler input{font-size:1.15rem}
- .checks{width:min(78vw,49svh);gap:1.6svh}
- .checks button{font-size:1.06rem;padding:2.3svh 1em}
- .map{width:min(72vw,38svh)}
-}
-@media(max-height:620px) and (orientation:landscape){
- .routing{width:min(57vw,105svh)}
- .phone{height:70svh;font-size:2.25svh;padding-top:3.5svh}
- .budget{width:43svh;gap:.35em;font-size:.8rem}
- .compiler svg{height:43svh}
- .checks{gap:.45em;width:70%}
- .checks button{font-size:.88rem;padding:.65em}
- .map{width:50svh}
-}
 
-.cpp-lb .visual{grid-template-rows:100%;grid-template-columns:100%}
-.routing output:not(.sr-only){bottom:16%}
-@media(max-width:620px),(max-aspect-ratio:9/10){
- .phone .adjust button{padding:.78em}
- .routing output:not(.sr-only){bottom:12%}
-}

@@ -3,7 +3,7 @@ import {Menu,X} from 'lucide-react';
 
 export default function Navbar({onOpenCv}){
   const [open,setOpen]=useState(false);
-  return <header className={open?'menu-open':''} onKeyDown={e=>{if(e.key==='Escape')setOpen(false)}}>
+  return <header data-menu={open} onKeyDown={e=>{if(e.key==='Escape')setOpen(false)}}>
     <a className="brand" href="#top" onClick={()=>setOpen(false)}>KASHEF</a>
     <nav id="navigation" aria-label="Main" onClick={()=>setOpen(false)}>
       <a href="#work">Showroom</a><a href="#journey">About</a><a href="#contact">Contact</a>

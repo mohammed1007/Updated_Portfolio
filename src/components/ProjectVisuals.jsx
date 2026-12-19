@@ -1,32 +1,5 @@
 import React,{useState} from 'react';
-import {Check,Minus,Plus,RotateCcw,X} from 'lucide-react';
-import Routing from './Routing';
-
-function Gym(){
-  const [weight,setWeight]=useState(85),[reps,setReps]=useState(8);
-  const max=Math.round(weight*(1+reps/30));
-  return <div className="phone">
-    <b>GymLog</b>
-    <div className="dial" style={{'--fill':Math.min(100,max/2)+'%'}}><div><small>Estimated max</small><strong>{max}</strong>kg</div></div>
-    <h3>Bench press</h3>
-    {[[weight,setWeight,'kg',2.5,250],[reps,setReps,'reps',1,30]].map(([val,set,label,step,cap])=>
-      <div className="adjust" key={label}>
-        <button disabled={val<=step} onClick={()=>set(val-step)} aria-label={'Decrease '+label}><Minus/></button>
-        <span>{val} {label}</span>
-        <button disabled={val>=cap} onClick={()=>set(val+step)} aria-label={'Increase '+label}><Plus/></button>
-      </div>)}
-  </div>
-}
-
-function Budget(){
-  const [value,set]=useState(60);
-  return <div className="budget">
-    <div className="discs" aria-hidden="true">{Array.from({length:10},(_,i)=><i key={i} style={{bottom:i*7+'%',opacity:i<value/10?1:.12}}/>)}</div>
-    <output>${(value*25).toLocaleString('en-US')} <small> / $2,500</small></output>
-    <input type="range" min="0" max="100" value={value} onChange={e=>set(+e.target.value)} aria-label="Percent allocated to goal"/>
-    <span>{value}% allocated</span>
-  </div>
-}
+import {Check,RotateCcw,X} from 'lucide-react';
 
 function Rules(){
   const [checks,set]=useState([true,true,false]);
@@ -123,7 +96,7 @@ function MapDemo(){
   </div>
 }
 
-const scenes={'cpp-lb':Routing,gymlog:Gym,'life-transformer':Budget,'tiny-compiler':Compiler,'java-rules':Rules,astar:MapDemo};
+const scenes={'tiny-compiler':Compiler,'java-rules':Rules,astar:MapDemo};
 export default function ProjectVisuals({project}){
   const Scene=scenes[project.id];
   return <Scene/>;
